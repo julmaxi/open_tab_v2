@@ -12,7 +12,7 @@ function adjPositionToStr(position) {
         let chairStr = "";
 
         if (position.position.type == "President") {
-            chairStr = "Pres.";
+            chairStr = "Trainee";
         }
         else {
             let isChair = position.position.position == 0;

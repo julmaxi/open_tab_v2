@@ -9,7 +9,7 @@ export const VisibilityConfigurator = ({
             title: "Target: Chairs",
             options: {
                 show_wings_for_chairs: "Show Wings to Chairs",
-                show_presidents_for_chairs: "Show Presidents to Chairs",
+                show_presidents_for_chairs: "Show Trainees to Chairs",
                 show_teams_for_chairs: "Show Teams to Chairs",
                 show_non_aligned_for_chairs: "Show Non-Aligned to Chairs"
             }
@@ -18,19 +18,19 @@ export const VisibilityConfigurator = ({
             title: "Target: Wings",
             options: {
                 show_chairs_for_wings: "Show Chairs to Wings",
-                show_presidents_for_wings: "Show Presidents to Wings",
+                show_presidents_for_wings: "Show Trainees to Wings",
                 show_wings_for_wings: "Show Wings to Wings",
                 show_teams_for_wings: "Show Teams to Wings",
                 show_non_aligned_for_wings: "Show Non-Aligned to Wings"
             }
         },
         presidents: {
-            title: "Target: Presidents",
+            title: "Target: Trainees",
             options: {
-                show_chairs_for_presidents: "Show Chairs to Presidents",
-                show_wings_for_presidents: "Show Wings to Presidents",
-                show_teams_for_presidents: "Show Teams to Presidents",
-                show_non_aligned_for_presidents: "Show Non-Aligned to Presidents"
+                show_chairs_for_presidents: "Show Chairs to Trainees",
+                show_wings_for_presidents: "Show Wings to Trainees",
+                show_teams_for_presidents: "Show Teams to Trainees",
+                show_non_aligned_for_presidents: "Show Non-Aligned to Trainees"
             }
         }
     };
@@ -131,7 +131,7 @@ export const VisibilityConfigurator = ({
                 {/* Divider */}
                 <div className="border-t border-gray-200"></div>
 
-                {/* Presidents last */}
+                {/* Trainees (internally "presidents") last */}
                 <div className="p-4 bg-gray-50">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="text-xl font-semibold text-gray-700">{groupedConfig.presidents.title}</h3>
