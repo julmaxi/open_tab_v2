@@ -287,16 +287,16 @@
                             <text:span text:style-name="T1">Juroren</text:span>
                         </text:p>
                         <text:list text:style-name="L3">
-                {% if debate.president %}
-                            <text:list-item>
-                                <text:p>{{debate.president.participant_name}} (Präsident)</text:p>
-                            </text:list-item>
-                {% endif %}
                 {% for judge in debate.adjudicators %}
                             <text:list-item>
                                 <text:p>{{judge.participant_name}} {% if loop.index0 == 0 %}(Chair){% endif %}</text:p>
                             </text:list-item>
                 {% endfor %}
+                {% if debate.president %}
+                            <text:list-item>
+                                <text:p>{{debate.president.participant_name}} (Trainee)</text:p>
+                            </text:list-item>
+                {% endif %}
                         </text:list>
                     </draw:text-box>
                 </draw:frame>

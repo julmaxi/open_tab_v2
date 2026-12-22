@@ -1,7 +1,7 @@
 shared_questions:
     skill:
         short_name: skill
-        full_name: Wie würdest du insgesamt die Kompetenz dieser JurorIn bewerten?,
+        full_name: Wie würdest du insgesamt die Kompetenz dieser JurorIn bewerten?
         type: range
         min: 0
         max: 100 
@@ -63,7 +63,7 @@ shared_questions:
 
     moderation:
         short_name: moderation
-        full_name: Wie hat er Chair die Jurierdiskussion geleitet?
+        full_name: Wie hat der Chair die Jurierdiskussion geleitet?
         type: range
         min: 0
         max: 100
@@ -120,6 +120,9 @@ wings_for_chairs:
         - should_chair
         - comments
         - ca_comments
+
+# "presidents" is the internal name of the trainee role
+presidents_for_chairs: wings_for_chairs
 
 teams_for_chairs:
     questions:

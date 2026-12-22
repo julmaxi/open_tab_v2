@@ -27,6 +27,10 @@
 
     $: overdueFeedback = unsubmittedFeedback.filter(feedback => !currentDebateIds.includes(feedback.debate_id));
 
+    function feedbackRoleLabel(roleType) {
+        return roleType === "President" ? "Trainee" : roleType;
+    }
+
     function formatDate(date) {
         let hours = date.getHours().toString();
         let minutes = date.getMinutes().toString();
@@ -194,7 +198,7 @@
     {#each overdueFeedback as feedback}
         <CardButton href={
             `/tournament/${data.tournamentId}/feedback/${data.participantId}/${feedback.source_role.type.toLowerCase()}/${feedback.target_role.type.toLowerCase()}/debate/${feedback.debate_id}/for/${feedback.target_id}/from/${feedback.source_id.uuid}`
-        } label={`${feedback.target_name} (${feedback.target_role.type}) in ${feedback.round_name}`} />
+        } label={`${feedback.target_name} (${feedbackRoleLabel(feedback.target_role.type)}) in ${feedback.round_name}`} />
     {/each}
 </div>
 {/if}
@@ -214,7 +218,7 @@
             {:else if round.participant_role.role === "Adjudicator" }
             <span>You are {round.participant_role.position == 0 ? "Chair" : "Wing"}</span>
             {:else if round.participant_role.role === "President" }
-            <span>You are President</span>
+            <span>You are Trainee</span>
             {:else if round.participant_role.role === "Multiple" }
             <span>There seems to be a mistake in the draw. You have been allocated multiple debates.</span>
             {/if}
@@ -323,7 +327,7 @@
     <tbody>
         {#each submittedFeedback as feedback}
             <tr>
-                <td>{feedback.target_name} ({feedback.target_role.type})</td>
+                <td>{feedback.target_name} ({feedbackRoleLabel(feedback.target_role.type)})</td>
                 <td>{feedback.round_name}</td>
                 <td>
                     <a class="action" href={`/tournament/${data.tournamentId}/feedback/${data.participantId}/${feedback.source_role.type.toLowerCase()}/${feedback.target_role.type.toLowerCase()}/debate/${feedback.debate_id}/for/${feedback.target_id}/from/${feedback.source_id.uuid}`}>

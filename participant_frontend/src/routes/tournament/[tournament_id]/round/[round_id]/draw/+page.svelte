@@ -112,7 +112,7 @@
                     {/each}
                     {#if debate.president}
                         <p>
-                            {debate.president.participant_name} <em>(P)</em>
+                            {debate.president.participant_name} <em>(T)</em>
                         </p>
                     {/if}
                 </div>

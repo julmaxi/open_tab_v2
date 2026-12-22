@@ -3,34 +3,34 @@ import React from "react";
 export const VisibilityConfigurator = ({
     visibility, onUpdateVisibility
 }) => {
-    // Group configurations by target groups (the "x" in "y_for_x")
+    // Group configurations by who the feedback is about (the "x" in "show_y_for_x"; "y" gives the feedback)
     const groupedConfig = {
         chairs: {
-            title: "Target: Chairs",
+            title: "Feedback about Chairs",
             options: {
-                show_wings_for_chairs: "Show Wings to Chairs",
-                show_presidents_for_chairs: "Show Presidents to Chairs",
-                show_teams_for_chairs: "Show Teams to Chairs",
-                show_non_aligned_for_chairs: "Show Non-Aligned to Chairs"
+                show_wings_for_chairs: "From Wings",
+                show_presidents_for_chairs: "From Trainees",
+                show_teams_for_chairs: "From Teams",
+                show_non_aligned_for_chairs: "From Non-Aligned"
             }
         },
         wings: {
-            title: "Target: Wings",
+            title: "Feedback about Wings",
             options: {
-                show_chairs_for_wings: "Show Chairs to Wings",
-                show_presidents_for_wings: "Show Presidents to Wings",
-                show_wings_for_wings: "Show Wings to Wings",
-                show_teams_for_wings: "Show Teams to Wings",
-                show_non_aligned_for_wings: "Show Non-Aligned to Wings"
+                show_chairs_for_wings: "From Chairs",
+                show_presidents_for_wings: "From Trainees",
+                show_wings_for_wings: "From Wings",
+                show_teams_for_wings: "From Teams",
+                show_non_aligned_for_wings: "From Non-Aligned"
             }
         },
         presidents: {
-            title: "Target: Presidents",
+            title: "Feedback about Trainees",
             options: {
-                show_chairs_for_presidents: "Show Chairs to Presidents",
-                show_wings_for_presidents: "Show Wings to Presidents",
-                show_teams_for_presidents: "Show Teams to Presidents",
-                show_non_aligned_for_presidents: "Show Non-Aligned to Presidents"
+                show_chairs_for_presidents: "From Chairs",
+                show_wings_for_presidents: "From Wings",
+                show_teams_for_presidents: "From Teams",
+                show_non_aligned_for_presidents: "From Non-Aligned"
             }
         }
     };
@@ -131,7 +131,7 @@ export const VisibilityConfigurator = ({
                 {/* Divider */}
                 <div className="border-t border-gray-200"></div>
 
-                {/* Presidents last */}
+                {/* Trainees (internally "presidents") last */}
                 <div className="p-4 bg-gray-50">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="text-xl font-semibold text-gray-700">{groupedConfig.presidents.title}</h3>

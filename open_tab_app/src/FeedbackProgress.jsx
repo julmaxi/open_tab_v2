@@ -5,7 +5,7 @@ import { useContext } from 'react';
 import { TabGroup, Tab } from "./TabGroup.jsx";
 import { SortableTable } from "./SortableTable";
 
-export function FeedbackProgressTable({rows, rounds}) {
+export function FeedbackProgressTable({rows, rounds, nameHeader}) {
     let data = [];
 
     for (let row of rows) {
@@ -37,7 +37,7 @@ export function FeedbackProgressTable({rows, rounds}) {
         
 
     let columns = [{
-        header: "Adjudicator",
+        header: nameHeader,
         key: "name",
     }, {
         header: "Tot.",
@@ -64,12 +64,12 @@ export function FeedbackProgressRoute() {
         <TabGroup>
             <Tab name="Adjudicators">
                 <div>
-                    {progress !== null ? <FeedbackProgressTable rows={progress.adjudicator_feedback_info} rounds={progress.rounds} /> : "Loading..."}
+                    {progress !== null ? <FeedbackProgressTable nameHeader="Adjudicator" rows={progress.adjudicator_feedback_info} rounds={progress.rounds} /> : "Loading..."}
                 </div>
             </Tab>
             <Tab name="Teams">
                 <div>
-                    {progress !== null ? <FeedbackProgressTable rows={progress.team_feedback_info} rounds={progress.rounds} /> : "Loading..."}
+                    {progress !== null ? <FeedbackProgressTable nameHeader="Team" rows={progress.team_feedback_info} rounds={progress.rounds} /> : "Loading..."}
                 </div>
             </Tab>
         </TabGroup>
