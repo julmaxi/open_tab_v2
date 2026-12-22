@@ -598,4 +598,17 @@ wings_for_chairs: chairs_for_wings
             ..Default::default()
         });
     }
+
+    #[test]
+    fn test_default_template_lets_trainees_rate_chairs() {
+        let template = include_str!("../../open_tab_app/src-tauri/resources/default_feedback_form.yml");
+        let template = super::FormTemplate::from_reader(template.as_bytes()).unwrap();
+        let (forms, _questions) = template.into_forms_and_questions_for_tournament(Uuid::new_v4()).unwrap();
+
+        // "presidents" is the internal name of the trainee role
+        let trainee_forms : Vec<_> = forms.iter().filter(|f| f.visibility.show_presidents_for_chairs).collect();
+        assert_eq!(trainee_forms.len(), 1);
+        assert!(trainee_forms[0].visibility.show_wings_for_chairs);
+        assert!(!trainee_forms[0].questions.is_empty());
+    }
 }

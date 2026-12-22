@@ -506,6 +506,9 @@ async fn get_participant_info(
                     Some((FeedbackSourceRole::Wing, debate.clone(), &round_info.name, &debate.round_id))
                 }
             },
+            Some(ParticipantRoundRoleInfo::President { debate }) => {
+                Some((FeedbackSourceRole::President, debate.clone(), &round_info.name, &debate.round_id))
+            },
             Some(ParticipantRoundRoleInfo::NonAlignedSpeaker { debate, .. }) if !round_info.is_silent  => {
                 Some((FeedbackSourceRole::NonAligned, debate.clone(), &round_info.name, &debate.round_id))
             },
@@ -543,7 +546,7 @@ async fn get_participant_info(
                 out.push(ballot.adjudicators[0]);
             }
             if feedback_directions.contains(&(*request_source_role, FeedbackTargetRole::Wing)) {
-                out.extend(ballot.adjudicators[1..].iter());
+                out.extend(ballot.adjudicators.iter().skip(1));
             }
             if feedback_directions.contains(&(*request_source_role, FeedbackTargetRole::President)) {
                 out.extend(ballot.president.iter());
@@ -600,7 +603,7 @@ async fn get_participant_info(
                 });
             }
             if feedback_directions.contains(&(request_source_role, FeedbackTargetRole::Wing)) {
-                out.extend(ballot.adjudicators[1..].iter().map(|adjudicator| {
+                out.extend(ballot.adjudicators.iter().skip(1).map(|adjudicator| {
                     let submissions = relevant_submission_map.get(
                         &(
                             debate_info.uuid,

@@ -2,7 +2,7 @@ mod common;
 
 
 
-use open_tab_entities::{EntityGroup, domain::entity::LoadEntity, Entity};
+use open_tab_entities::{EntityGroup, domain::{entity::LoadEntity, feedback_form::{FeedbackSourceRole, FeedbackTargetRole}}, Entity};
 use open_tab_server::participants::{ParticipantInfoResponse, Motion};
 use sea_orm::{prelude::Uuid, DatabaseConnection};
 
@@ -286,4 +286,76 @@ async fn test_wing_does_see_request_for_silent_round() {
             submission.round_id == Uuid::from_u128(100)
         }
     ));
+}
+
+async fn set_trainee_with_panel(db: DatabaseConnection, panel: Vec<Uuid>) {
+    set_past_draw_release(db.clone()).await;
+    let mut ballot = open_tab_entities::domain::ballot::Ballot::get(&db, Uuid::from_u128(400)).await.unwrap();
+    ballot.adjudicators = panel;
+    // "president" is the internal name of the trainee role
+    ballot.president = Some(Uuid::from_u128(3002));
+    EntityGroup::new_from_entities(
+        Uuid::from_u128(1),
+        vec![
+        Entity::Ballot(ballot)
+    ]).save_all_and_log(&db).await.unwrap();
+}
+
+async fn set_trainee_with_chair_and_wing(db: DatabaseConnection) {
+    set_trainee_with_panel(db, vec![Uuid::from_u128(3000), Uuid::from_u128(3001)]).await;
+}
+
+async fn set_trainee_without_other_judges(db: DatabaseConnection) {
+    set_trainee_with_panel(db, vec![]).await;
+}
+
+#[tokio::test]
+
+async fn test_trainee_sees_request_for_chair_in_current_round() {
+    let mut fixture: common::Fixture = common::Fixture::new_with_setup(
+        FixtureOptions {
+            mock_default_tournament: true,
+            use_participant_account: Some(Uuid::from_u128(3002)),
+            ..Default::default()
+        },
+        Box::new(set_trainee_with_chair_and_wing)
+    ).await;
+
+    let mut response = fixture
+        .get(&format!("/api/participant/{}", Uuid::from_u128(3002)))
+        .await;
+
+    assert_eq!(response.status(), 200);
+    let body = response.json::<ParticipantInfoResponse>().await;
+
+    assert!(body.feedback_submissions.iter().any(
+        |submission| {
+            submission.target_id == Uuid::from_u128(3000)
+            &&
+            submission.round_id == Uuid::from_u128(100)
+            &&
+            submission.source_role == FeedbackSourceRole::President
+            &&
+            submission.target_role == FeedbackTargetRole::Chair
+        }
+    ));
+}
+
+#[tokio::test]
+
+async fn test_trainee_without_other_judges_can_load_participant_info() {
+    let mut fixture: common::Fixture = common::Fixture::new_with_setup(
+        FixtureOptions {
+            mock_default_tournament: true,
+            use_participant_account: Some(Uuid::from_u128(3002)),
+            ..Default::default()
+        },
+        Box::new(set_trainee_without_other_judges)
+    ).await;
+
+    let response = fixture
+        .get(&format!("/api/participant/{}", Uuid::from_u128(3002)))
+        .await;
+
+    assert_eq!(response.status(), 200);
 }
